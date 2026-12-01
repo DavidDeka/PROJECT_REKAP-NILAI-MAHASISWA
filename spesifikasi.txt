@@ -1,0 +1,34 @@
+SPESIFIKASI PROGRAM
+Proyek: Pencatat Pengeluaran Bulanan
+
+TUJUAN:
+Membuat program Python untuk mencatat dan mengolah pengeluaran sehari-hari.
+
+INPUT:
+1. Nama pengeluaran.
+2. Kategori pengeluaran.
+3. Nominal pengeluaran.
+
+PROCESS:
+1. Memvalidasi data yang dimasukkan.
+2. Menyimpan pengeluaran ke dalam list dan dictionary.
+3. Menghitung total pengeluaran.
+4. Menghitung pengeluaran berdasarkan kategori.
+5. Mencari pengeluaran terbesar.
+6. Membaca dan menyimpan data ke file teks.
+
+OUTPUT:
+1. Daftar pengeluaran.
+2. Total pengeluaran.
+3. Rekap berdasarkan kategori.
+4. Pengeluaran terbesar.
+5. Pesan kesalahan jika input tidak valid atau data kosong.
+
+KASUS BATAS:
+1. Data kosong: tampilkan pesan belum ada data.
+2. Nama pengeluaran kosong: tolak input.
+3. Kategori kosong: tolak input.
+4. Nominal berupa huruf: tolak dan minta ulang.
+5. Nominal 0: tolak input.
+6. Nominal negatif: tolak input.
+7. File belum tersedia: tampilkan pesan dan program tetap berjalan.

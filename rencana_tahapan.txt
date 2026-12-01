@@ -1,0 +1,28 @@
+RENCANA TAHAPAN PENGERJAAN
+Proyek: Pencatat Pengeluaran Bulanan
+
+MINGGU 1 — SPESIFIKASI DAN RENCANA
+- Menentukan permasalahan yang akan diselesaikan.
+- Menentukan input, proses, dan output program.
+- Menyusun minimal 5 kasus batas dan perilaku yang diharapkan.
+- Menentukan pembagian tanggung jawab anggota kelompok.
+
+MINGGU 2 — RANCANGAN FUNGSI
+- Membagi program menjadi beberapa fungsi.
+- Menentukan nama, parameter, return, prasyarat, dan kasus batas setiap fungsi.
+- Memulai implementasi program menggunakan Python.
+- Menggunakan Git untuk mencatat perkembangan dan kontribusi anggota.
+
+MINGGU 3 — IMPLEMENTASI, PENGUJIAN, DAN DOKUMENTASI
+- Menyelesaikan implementasi program.
+- Menguji program berdasarkan kasus uji yang sudah disusun.
+- Memperbaiki kesalahan yang ditemukan.
+- Membuat dokumentasi cara menjalankan program dan batasan.
+- Menyiapkan program dan berkas untuk dikumpulkan.
+
+PEMBAGIAN TUGAS:
+Anggota 1: Spesifikasi, koordinasi, dan integrasi program.
+Anggota 2: Input data, validasi, dan pencatatan pengeluaran.
+Anggota 3: Rekap data, penyimpanan file, pengujian, dan dokumentasi.
+
+Catatan: Pembagian tugas disesuaikan dengan jumlah anggota kelompok. Setiap anggota wajib memahami keseluruhan program dan memiliki kontribusi yang tercatat di Git.
