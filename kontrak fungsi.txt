@@ -1,0 +1,41 @@
+KONTRAK FUNGSI
+
+nama: data_mahasiswa
+parameter: data (berisi str dan array of number)
+return: data (berisi nama dan nilai)
+prasyarat:nama tidak boleh kosong dan nilai dari o-100
+
+nama: penentuan_grade
+parameter: nilai
+return: kategori nilai
+prasyarat: A>=85,B>=75,C>=65,D<=65
+
+nama: hitung_rata_rata
+parameter: rata_rata
+return: ratarata (angka)
+prasyarat: angka, jika data kosong diisi 0
+
+nama: semua_data
+parameter: data
+return: menampilkan seluruh data
+prasyarat:harus ada input nama dan nilai
+
+nama: perolehan_ranking
+parameter: peringkat
+return: menampilkan ranking berdasarkan nilai tertinggi
+prasyarat:harus ada input nama dan nilai
+
+nama: hasil_kelulusan
+parameter: status
+return: menampilkan seluruh status kelulusan mahasiswa
+prasyarat:>=75 LULUS, <=75 TIDAK LULUS
+
+nama: simpan_data
+parameter: data
+return: menyimpan hasil ke file txt
+prasyarat:jika tidak ada input tidak ada yang di simpan
+
+nama: baca_data
+parameter: 
+return: data
+prasyarat: file txt ada isinya
