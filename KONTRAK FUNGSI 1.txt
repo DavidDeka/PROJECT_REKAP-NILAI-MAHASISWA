@@ -1,0 +1,27 @@
+KONTRAK FUNGSI 1
+
+Nama fungsi:
+tambah_pengeluaran()
+
+Parameter:
+- data: list untuk menyimpan data pengeluaran.
+- nama: nama pengeluaran (string).
+- kategori: kategori pengeluaran (string).
+- nominal: jumlah pengeluaran (integer).
+
+Return:
+- True jika data berhasil ditambahkan.
+- False jika data tidak valid.
+
+Prasyarat:
+- Data harus berupa list.
+- Nama pengeluaran tidak boleh kosong.
+- Kategori tidak boleh kosong.
+- Nominal harus berupa angka lebih dari 0.
+
+Kasus batas:
+- Nama kosong: data ditolak.
+- Kategori kosong: data ditolak.
+- Nominal berupa huruf: data ditolak.
+- Nominal 0: data ditolak.
+- Nominal negatif: data ditolak.

@@ -1,0 +1,17 @@
+
+FUNCTION 3: hitung_total_pengeluaran()
+
+Tujuan:
+Menghitung total seluruh pengeluaran.
+
+Input:
+Semua nominal pengeluaran yang tersimpan.
+
+Proses:
+Menjumlahkan seluruh nominal pengeluaran.
+
+Output:
+Menampilkan total pengeluaran.
+
+Aturan:
+Jika belum ada pengeluaran, total bernilai 0.

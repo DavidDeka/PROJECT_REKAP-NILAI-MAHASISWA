@@ -1,0 +1,121 @@
+
+FUNCTION 4: hapus_pengeluaran()
+
+Tujuan:
+Menghapus data pengeluaran yang dipilih.
+
+Input:
+Nomor data pengeluaran yang ingin dihapus.
+
+Proses:
+Menampilkan daftar pengeluaran.
+Meminta pengguna memilih data.
+Menghapus data sesuai nomor yang dipilih.
+
+Output:
+Data pengeluaran berhasil dihapus.
+
+Aturan:
+Jika data tidak ditemukan, tampilkan pesan kesalahan.
+Jika daftar kosong, tidak ada data yang dapat dihapus.
+
+
+FUNCTION 5: simpan_data()
+
+Tujuan:
+Menyimpan seluruh data pengeluaran ke file.
+
+Input:
+Daftar pengeluaran yang ada di program.
+
+Proses:
+Mengubah data menjadi format JSON.
+Menyimpan data ke file pengeluaran.json.
+
+Output:
+Data berhasil disimpan.
+
+Aturan:
+Jika file belum ada, program akan membuat file baru.
+Jika proses penyimpanan gagal, tampilkan pesan kesalahan.
+
+
+FUNCTION 6: muat_data()
+
+Tujuan:
+Mengambil data pengeluaran yang sebelumnya tersimpan.
+
+Input:
+File pengeluaran.json.
+
+Proses:
+Memeriksa apakah file tersedia.
+Membaca isi file JSON.
+Memasukkan data ke dalam program.
+
+Output:
+Data pengeluaran lama berhasil dimuat.
+
+Aturan:
+Jika file belum tersedia, program menggunakan daftar pengeluaran kosong.
+Jika file rusak atau tidak dapat dibaca, tampilkan pesan kesalahan.
+
+
+FUNCTION 7: menu_utama()
+
+Tujuan:
+Menjadi pusat navigasi program Expense Tracker.
+
+Input:
+Pilihan menu dari pengguna.
+
+Proses:
+Menampilkan menu.
+Menerima pilihan pengguna.
+Menjalankan fungsi sesuai pilihan.
+Mengulang menu sampai pengguna memilih keluar.
+
+Output:
+Fitur program berjalan sesuai pilihan.
+
+Aturan:
+Jika pilihan tidak valid, tampilkan pesan kesalahan.
+Jika pengguna memilih keluar, program berhenti.
+
+
+FUNCTION 8: rekap_per_kategori()
+
+Tujuan:
+Menghitung total pengeluaran untuk setiap kategori.
+
+Parameter:
+- data: list berisi seluruh data pengeluaran.
+
+Return:
+- Dictionary berisi pasangan {kategori: total_nominal}, atau {} jika data kosong.
+
+Prasyarat:
+- data bertipe list.
+
+Kasus batas:
+- Jika data kosong, mengembalikan dictionary kosong {}.
+- Perbedaan huruf besar/kecil pada nama kategori dinormalisasi agar tidak terpecah.
+
+
+FUNCTION 9: cari_pengeluaran_terbesar()
+
+Tujuan:
+Mencari satu data pengeluaran dengan nominal paling besar.
+
+Parameter:
+- data: list berisi seluruh data pengeluaran.
+
+Return:
+- Dictionary pengeluaran dengan nominal terbesar, atau None jika data kosong.
+
+Prasyarat:
+- data bertipe list.
+
+Kasus batas:
+- Jika data kosong, mengembalikan None.
+- Jika terdapat nominal yang sama besar, mengembalikan data yang muncul lebih dulu.
