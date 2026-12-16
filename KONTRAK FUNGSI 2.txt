@@ -1,0 +1,17 @@
+KONTRAK FUNGSI 2
+
+Nama fungsi:
+tampilkan_pengeluaran()
+
+Parameter:
+- data: list yang berisi seluruh data pengeluaran.
+
+Return:
+- None (fungsi hanya menampilkan data ke layar).
+
+Prasyarat:
+- Data pengeluaran berbentuk list.
+
+Kasus batas:
+- Jika list kosong, tampilkan pesan "Belum ada data pengeluaran."
+- Jika list berisi data, tampilkan semua data pengeluaran.
