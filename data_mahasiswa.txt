@@ -1,1 +1,3 @@
-david,80.0
+david|98.0
+aan|78.0
+rafi|45.0

@@ -1,6 +1,6 @@
 KONTRAK FUNGSI
 
-nama: data_mahasiswa
+nama: nilai_mahasiswa
 parameter: data (berisi str dan array of number)
 return: data (berisi nama dan nilai)
 prasyarat:nama tidak boleh kosong dan nilai dari o-100
@@ -16,22 +16,22 @@ return: ratarata (angka)
 prasyarat: angka, jika data kosong diisi 0
 
 nama: semua_data
-parameter: data
+parameter: semua
 return: menampilkan seluruh data
 prasyarat:harus ada input nama dan nilai
 
-nama: perolehan_ranking
-parameter: peringkat
+nama: penentuan_ranking
+parameter: ranking
 return: menampilkan ranking berdasarkan nilai tertinggi
 prasyarat:harus ada input nama dan nilai
 
 nama: hasil_kelulusan
-parameter: status
+parameter: 
 return: menampilkan seluruh status kelulusan mahasiswa
 prasyarat:>=75 LULUS, <=75 TIDAK LULUS
 
 nama: simpan_data
-parameter: data
+parameter: 
 return: menyimpan hasil ke file txt
 prasyarat:jika tidak ada input tidak ada yang di simpan
 

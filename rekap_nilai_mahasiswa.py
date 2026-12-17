@@ -1,30 +1,28 @@
-# Data mahasiswa disimpan menggunakan list dan dictionary
+# Menyimpan seluruh data mahasiswa
 data_mahasiswa = []
 
-# fungsi 1 (tambah_mahasiswa) untuk input nama dan nilai
-def tambah_mahasiswa(data):
+def nilai_mahasiswa(data):
     nama = input("Masukkan nama mahasiswa: ").strip()
     if nama == "":
-        print("Nama tidak boleh kosong!")
-        return data
-    try:
-        nilai = float(input("Masukkan nilai mahasiswa: "))
-        if nilai < 0 or nilai > 100:
-            print("Nilai harus antara 0 sampai 100!")
+            print("Nama tidak boleh kosong!")
             return data
+    try:
+            nilai = float(input("Masukkan nilai mahasiswa: "))
+            if nilai < 0 or nilai > 100:
+                print("Nilai harus antara 0 sampai 100!")
+                return data
     except ValueError:
-        print("Input nilai harus berupa angka!")
-        return data
+            print("Input nilai harus berupa angka!")
+            return data
     mahasiswa = {
-        "nama": nama,
-        "nilai": nilai
-    }
+            "nama": nama,
+            "nilai": nilai
+        }
     data.append(mahasiswa)
     print("Data mahasiswa berhasil ditambahkan!")
     return data
 
-# fungsi 2 (tentukan_grade) untuk menentukan grade nilai
-def tentukan_grade(nilai):
+def penentuan_grade(nilai):
     if nilai >= 85:
         return "A"
     elif nilai >= 75:
@@ -34,84 +32,135 @@ def tentukan_grade(nilai):
     else:
         return "D"
 
-# fungsi 3 (hitung_rata_rata) untuk mencari rata rata 
-def hitung_rata_rata(data):
-    if len(data) == 0:
+def hitung_rata_rata(rata_rata):
+    if len(rata_rata) == 0:
         return 0
-    total = 0
-    for mahasiswa in data:
-        total += mahasiswa["nilai"]
-    rata_rata = total / len(data)
-    return rata_rata
 
+    return sum(rata_rata) / len(rata_rata)
 
-# fungsi 4 (tampilkan_data) untuk outputnya
-def tampilkan_data(data):
-    if len(data) == 0:
+def semua_data(semua):
+    if len(semua) == 0:
         print("Belum ada data mahasiswa!")
         return
-    print("\n===== DAFTAR NILAI MAHASISWA =====")
-    for mahasiswa in data:
-        grade = tentukan_grade(mahasiswa["nilai"])
-        print("Nama  :", mahasiswa["nama"])
-        print("Nilai :", mahasiswa["nilai"])
-        print("Grade :", grade)
-        print("----------------------------")
+    print("\n========== DATA MAHASISWA ==========")
+    for mahasiswa in semua:
+        nama = mahasiswa["nama"]
+        nilai = mahasiswa["nilai"]
+        grade = penentuan_grade(nilai)
+        print(f"Nama  : {nama}")
+        print(f"Nilai : {nilai}")
+        print(f"Grade : {grade}")
+        print("-----------------------------------")
 
-# fungsi 5 (tampilkan_ranking) mengurutkan nilai teratas
-def tampilkan_ranking(data):
-    if len(data) == 0:
-        print("Belum ada data untuk ranking!")
+def penentuan_ranking(ranking):
+    if len(ranking) == 0:
+        print("Belum ada data mahasiswa!")
         return
     ranking = sorted(
-        data,
+        ranking,
         key=lambda mahasiswa: mahasiswa["nilai"],
         reverse=True
     )
-    print("\n===== RANKING MAHASISWA =====")
-    for nomor, mahasiswa in enumerate(ranking, start=1):
+    print("\n========== RANKING MAHASISWA ==========")
+    for urutan, mahasiswa in enumerate(ranking, start=1):
         print(
-            nomor,
-            mahasiswa["nama"],
-            "-",
-            mahasiswa["nilai"]
+            f"{urutan}. {mahasiswa['nama']} - "
+            f"Nilai: {mahasiswa['nilai']}"
         )
 
-# fungsi 6 (tampilkan_kelulusan) untuk menentukan status mahasiswa
-def tampilkan_kelulusan(data):
-    if len(data) == 0:
+def hasil_kelulusan(hasil):
+    if len(hasil) == 0:
         print("Belum ada data mahasiswa!")
         return
-    print("\n===== STATUS KELULUSAN =====")
-    for mahasiswa in data:
+    print("\n========== HASIL KELULUSAN ==========")
+    for mahasiswa in hasil:
         if mahasiswa["nilai"] >= 75:
             status = "LULUS"
         else:
             status = "TIDAK LULUS"
-        print(mahasiswa["nama"], ":", status)
+        print(f"{mahasiswa['nama']} : {status}")
 
-# fungsi 7 (simpan data) menyimpan data ke file .txt
-def simpan_data(data):
+def simpan_data(save):
+    if len(save) == 0:
+        print("Tidak ada data yang dapat disimpan!")
+        return
+    with open("data_mahasiswa.txt", "w", encoding="utf-8") as file:
+        for mahasiswa in save:
+            file.write(
+                f"{mahasiswa['nama']}|{mahasiswa['nilai']}\n"
+            )
+    print("Data berhasil disimpan ke file TXT!")
+
+def baca_data(cek):
     try:
-        with open("data_mahasiswa.txt", "w") as file:
-            for mahasiswa in data:
-                file.write(
-                    f"{mahasiswa['nama']},{mahasiswa['nilai']}\n"
-                )
-        print("Data berhasil disimpan!")
-    except OSError:
-        print("Gagal menyimpan data!")
+        with open("data_mahasiswa.txt", "r", encoding="utf-8") as file:
+            cek.clear()
+            for baris in file:
+                nama, nilai = baris.strip().split("|")
 
-#perulangan utnuk memasukan data mahasiswa
-while True:
-    tambah_mahasiswa(data_mahasiswa)
-    pilihan = input("Tambah mahasiswa lagi? (y/n): ").lower()
-    if pilihan == "n":
-        break
+                mahasiswa = {
+                    "nama": nama,
+                    "nilai": float(nilai)
+                }
+                cek.append(mahasiswa)
+        if len(cek) == 0:
+            print("File tidak memiliki data!")
+        else:
+            print("Data berhasil dibaca!")
+    except FileNotFoundError:
+        print("File data_mahasiswa.txt belum tersedia!")
 
-# memanggil fungsi untuk dijalankan
-tampilkan_data(data_mahasiswa)
-print("Rata-rata:", hitung_rata_rata(data_mahasiswa))
-tampilkan_ranking(data_mahasiswa)
-tampilkan_kelulusan(data_mahasiswa)
-simpan_data(data_mahasiswa)
+def menu_utama():
+    while True:
+        print("\n================================")
+        print("     REKAP NILAI MAHASISWA")
+        print("================================")
+        print("1. Input Data Mahasiswa")
+        print("2. Tampilkan Data")
+        print("3. Hitung Rata-rata Nilai")
+        print("4. Tampilkan Ranking")
+        print("5. Hasil Kelulusan")
+        print("6. Simpan Data")
+        print("7. Baca Data")
+        print("8. Keluar")
+        print("================================")
+
+        pilihan = input("Pilih menu (1-8): ")
+
+        if pilihan == "1":
+            while True:
+                data_mahasiswa()
+                pilihan = input("Tambah mahasiswa lagi? (y/n): ").lower()
+                if pilihan == "n":
+                    break
+
+        elif pilihan == "2":
+            semua_data()
+
+        elif pilihan == "3":
+            nilai = [mahasiswa["nilai"] for mahasiswa in data_mahasiswa]
+            rata_rata = hitung_rata_rata(nilai)
+            print(f"Rata-rata nilai mahasiswa: {rata_rata:.2f}")
+
+        elif pilihan == "4":
+            penentuan_ranking()
+
+        elif pilihan == "5":
+            hasil_kelulusan()
+
+        elif pilihan == "6":
+            simpan_data()
+
+        elif pilihan == "7":
+            baca_data()
+
+        elif pilihan == "8":
+            print("Terima kasih telah menggunakan program!")
+            break
+
+        else:
+            print("Pilihan tidak valid! Silakan coba lagi.")
+
+# Menjalankan program
+if __name__ == "__main__":
+    menu_utama()
