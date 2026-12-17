@@ -1,7 +1,7 @@
 KONTRAK FUNGSI
 
 nama: nilai_mahasiswa
-parameter: data (berisi str dan array of number)
+parameter: data_mahasiswa (berisi list)
 return: data (berisi nama dan nilai)
 prasyarat:nama tidak boleh kosong dan nilai dari o-100
 
@@ -26,16 +26,16 @@ return: menampilkan ranking berdasarkan nilai tertinggi
 prasyarat:harus ada input nama dan nilai
 
 nama: hasil_kelulusan
-parameter: 
+parameter: hasil
 return: menampilkan seluruh status kelulusan mahasiswa
 prasyarat:>=75 LULUS, <=75 TIDAK LULUS
 
 nama: simpan_data
-parameter: 
+parameter: save
 return: menyimpan hasil ke file txt
 prasyarat:jika tidak ada input tidak ada yang di simpan
 
 nama: baca_data
-parameter: 
+parameter: cek
 return: data
 prasyarat: file txt ada isinya

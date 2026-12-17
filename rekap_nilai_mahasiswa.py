@@ -2,23 +2,31 @@
 data_mahasiswa = []
 
 def nilai_mahasiswa(data_mahasiswa):
-    nama = input("Masukkan nama mahasiswa: ").strip()
-    if nama == "":
-        print("Nama tidak boleh kosong!")
-        return data_mahasiswa
-    try:
-        nilai = float(input("Masukkan nilai mahasiswa: "))
+    while True:
+        nama = input("Masukkan nama mahasiswa: ").strip()
+        if nama == "":
+            print("Nama tidak boleh kosong! Silakan input ulang.")
+        else:
+            break
+    
+    while True:
+        nilai_input = input("Masukkan nilai mahasiswa: ").strip()
+        if nilai_input == "":
+            print("Nilai tidak boleh kosong!")
+            continue
+        try:
+            nilai = float(nilai_input)
+            if nilai < 0 or nilai > 100:
+                print("Nilai harus antara 0 sampai 100!")
+                continue
+            break
 
-        if nilai < 0 or nilai > 100:
-            print("Nilai harus antara 0 sampai 100!")
-            return data_mahasiswa
-    except ValueError:
-        print("Input nilai harus berupa angka!")
-        return data_mahasiswa
-    mahasiswa = {
-        "nama": nama,
-        "nilai": nilai
-    }
+        except ValueError:
+            print("Input nilai harus berupa angka!")
+
+#untuk while/perulangan di atas menggunakan AI
+
+    mahasiswa = {"nama": nama, "nilai": nilai}
     data_mahasiswa.append(mahasiswa)
     print("Data mahasiswa berhasil ditambahkan!")
     return data_mahasiswa
@@ -127,7 +135,6 @@ def menu_utama(data_mahasiswa):
         print("================================")
 
         pilihan = input("Pilih menu (1-8): ")
-
         if pilihan == "1":
             while True:
                 berhasil=nilai_mahasiswa(data_mahasiswa)
@@ -136,7 +143,6 @@ def menu_utama(data_mahasiswa):
                 pilihan = input("Tambah mahasiswa lagi? (y/n): ").lower()
                 if pilihan == "n":
                     break
-
         elif pilihan == "2":
             semua_data(data_mahasiswa)
 
