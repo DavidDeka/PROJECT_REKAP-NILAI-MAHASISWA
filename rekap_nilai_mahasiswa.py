@@ -1,26 +1,27 @@
 # Menyimpan seluruh data mahasiswa
 data_mahasiswa = []
 
-def nilai_mahasiswa(data):
+def nilai_mahasiswa(data_mahasiswa):
     nama = input("Masukkan nama mahasiswa: ").strip()
     if nama == "":
-            print("Nama tidak boleh kosong!")
-            return data
+        print("Nama tidak boleh kosong!")
+        return data_mahasiswa
     try:
-            nilai = float(input("Masukkan nilai mahasiswa: "))
-            if nilai < 0 or nilai > 100:
-                print("Nilai harus antara 0 sampai 100!")
-                return data
+        nilai = float(input("Masukkan nilai mahasiswa: "))
+
+        if nilai < 0 or nilai > 100:
+            print("Nilai harus antara 0 sampai 100!")
+            return data_mahasiswa
     except ValueError:
-            print("Input nilai harus berupa angka!")
-            return data
+        print("Input nilai harus berupa angka!")
+        return data_mahasiswa
     mahasiswa = {
-            "nama": nama,
-            "nilai": nilai
-        }
-    data.append(mahasiswa)
+        "nama": nama,
+        "nilai": nilai
+    }
+    data_mahasiswa.append(mahasiswa)
     print("Data mahasiswa berhasil ditambahkan!")
-    return data
+    return data_mahasiswa
 
 def penentuan_grade(nilai):
     if nilai >= 85:
@@ -110,7 +111,7 @@ def baca_data(cek):
     except FileNotFoundError:
         print("File data_mahasiswa.txt belum tersedia!")
 
-def menu_utama():
+def menu_utama(data_mahasiswa):
     while True:
         print("\n================================")
         print("     REKAP NILAI MAHASISWA")
@@ -129,13 +130,15 @@ def menu_utama():
 
         if pilihan == "1":
             while True:
-                data_mahasiswa()
+                berhasil=nilai_mahasiswa(data_mahasiswa)
+                if not berhasil:
+                    break
                 pilihan = input("Tambah mahasiswa lagi? (y/n): ").lower()
                 if pilihan == "n":
                     break
 
         elif pilihan == "2":
-            semua_data()
+            semua_data(data_mahasiswa)
 
         elif pilihan == "3":
             nilai = [mahasiswa["nilai"] for mahasiswa in data_mahasiswa]
@@ -143,16 +146,16 @@ def menu_utama():
             print(f"Rata-rata nilai mahasiswa: {rata_rata:.2f}")
 
         elif pilihan == "4":
-            penentuan_ranking()
+            penentuan_ranking(data_mahasiswa)
 
         elif pilihan == "5":
-            hasil_kelulusan()
+            hasil_kelulusan(data_mahasiswa)
 
         elif pilihan == "6":
-            simpan_data()
+            simpan_data(data_mahasiswa)
 
         elif pilihan == "7":
-            baca_data()
+            baca_data(data_mahasiswa)
 
         elif pilihan == "8":
             print("Terima kasih telah menggunakan program!")
@@ -163,4 +166,4 @@ def menu_utama():
 
 # Menjalankan program
 if __name__ == "__main__":
-    menu_utama()
+    menu_utama(data_mahasiswa)
